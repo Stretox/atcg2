@@ -81,7 +81,7 @@ public:
 
         Eigen::VectorXi edge_count = Eigen::VectorXi::Zero(M.rows());
 
-        std::cout << "M.rows(): " << M.rows() << std::endl;
+        // std::cout << "M.rows(): " << M.rows() << std::endl;
 
         for (int i = 0; i < M.rows(); ++i){
 
@@ -138,7 +138,7 @@ public:
         ///           - sum contains the output of 'compute_boundary_edges'.
         ///           - Again, DO NOT use OpenMesh functions to detect boundaries.
 
-        std::cout << "sum shape: (" << sum.size() << ")" << std::endl;
+        // std::cout << "sum shape: (" << sum.size() << ")" << std::endl;
 
         for (auto v_it = mesh->vertices_begin(); v_it != mesh->vertices_end(); ++v_it){
             // Coloring verts of edge         
