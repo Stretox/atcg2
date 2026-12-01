@@ -3,3 +3,8 @@ prac/build/*
 prac/bin/*
 prac/imgui.ini
 build
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+pixi.lock

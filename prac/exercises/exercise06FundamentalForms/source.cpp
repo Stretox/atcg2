@@ -98,6 +98,8 @@ public:
 
             /// TODO: Calculate remaining edges
             edges[0] = points[2] - points[1];
+            edges[1] = points[0] - points[2];
+            edges[2] = points[1] - points[0];
             // 
 
             /// TODO: Calculate normal differences
