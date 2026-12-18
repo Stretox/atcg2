@@ -139,11 +139,13 @@ public:
      * @param color The color
      * @param shader The shader
      * @param camera The camera
+     * @param strip If the lines should be drawn as a strip or as individual lines
      */
     static void drawLines(const std::shared_ptr<VertexArray>& vao,
                           const glm::vec3& color,
                           const std::shared_ptr<Shader>& shader,
-                          const std::shared_ptr<Camera>& camera = {});
+                          const std::shared_ptr<Camera>& camera = {},
+                          bool strip                            = true);
 
     /**
      * @brief Render a vao as lines

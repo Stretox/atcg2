@@ -98,7 +98,10 @@ void Renderer::Impl::initCube()
 
 void Renderer::init(uint32_t width, uint32_t height)
 {
-    if(!gladLoadGL()) { std::cerr << "Error loading glad!\n"; }
+    if(!gladLoadGL())
+    {
+        std::cerr << "Error loading glad!\n";
+    }
 
     s_renderer->impl = std::make_unique<Impl>(width, height);
 
@@ -169,7 +172,10 @@ void Renderer::draw(const std::shared_ptr<VertexArray>& vao,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(glm::mat4(1), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
@@ -192,7 +198,10 @@ void Renderer::draw(const std::shared_ptr<Mesh>& mesh,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(mesh->getModel(), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
@@ -216,7 +225,10 @@ void Renderer::draw(const std::shared_ptr<PointCloud>& cloud,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(glm::mat4(1), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     glPointSize(s_renderer->impl->point_size);
 
@@ -237,7 +249,10 @@ void Renderer::drawPoints(const std::shared_ptr<VertexArray>& vao,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(glm::mat4(1), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
@@ -264,7 +279,10 @@ void Renderer::drawPoints(const std::shared_ptr<Mesh>& mesh,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(mesh->getModel(), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
@@ -279,7 +297,8 @@ void Renderer::drawPoints(const std::shared_ptr<Mesh>& mesh,
 void Renderer::drawLines(const std::shared_ptr<VertexArray>& vao,
                          const glm::vec3& color,
                          const std::shared_ptr<Shader>& shader,
-                         const std::shared_ptr<Camera>& camera)
+                         const std::shared_ptr<Camera>& camera,
+                         bool strip)
 {
     vao->use();
     shader->use();
@@ -290,12 +309,18 @@ void Renderer::drawLines(const std::shared_ptr<VertexArray>& vao,
         shader->setVec3("camera_dir", camera->getDirection());
         shader->setMVP(glm::mat4(1), camera->getView(), camera->getProjection());
     }
-    else { shader->setMVP(); }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
     if(ibo)
-        glDrawElements(GL_LINE_STRIP, static_cast<GLsizei>(ibo->getCount()), GL_UNSIGNED_INT, (void*)0);
+        glDrawElements(strip ? GL_LINE_STRIP : GL_LINES,
+                       static_cast<GLsizei>(ibo->getCount()),
+                       GL_UNSIGNED_INT,
+                       (void*)0);
     else
         std::cerr << "Missing IndexBuffer!\n";
 }
@@ -309,8 +334,14 @@ void Renderer::drawLines(const std::shared_ptr<Mesh>& mesh,
     const auto& shader = ShaderManager::getShader("edge");
     shader->use();
     shader->setVec3("flat_color", color);
-    if(camera) { shader->setMVP(mesh->getModel(), camera->getView(), camera->getProjection()); }
-    else { shader->setMVP(); }
+    if(camera)
+    {
+        shader->setMVP(mesh->getModel(), camera->getView(), camera->getProjection());
+    }
+    else
+    {
+        shader->setMVP();
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = vao->getIndexBuffer();
 
@@ -330,8 +361,14 @@ void Renderer::drawCircle(const glm::vec3& position,
     shader->use();
     shader->setVec3("flat_color", color);
     glm::mat4 model = glm::translate(position) * glm::scale(glm::vec3(radius));
-    if(camera) { shader->setMVP(model, camera->getView(), camera->getProjection()); }
-    else { shader->setMVP(model); }
+    if(camera)
+    {
+        shader->setMVP(model, camera->getView(), camera->getProjection());
+    }
+    else
+    {
+        shader->setMVP(model);
+    }
 
     const std::shared_ptr<IndexBuffer> ibo = s_renderer->impl->quad_vao->getIndexBuffer();
 
@@ -368,8 +405,14 @@ void Renderer::drawGrid(const GridDimension& grid_dimension, const std::shared_p
     shader->use();
     shader->setVec3("flat_color", glm::vec3(0));
     glm::mat4 model = glm::scale(glm::vec3(grid_dimension.voxel_length));
-    if(camera) { shader->setMVP(model, camera->getView(), camera->getProjection()); }
-    else { shader->setMVP(model); }
+    if(camera)
+    {
+        shader->setMVP(model, camera->getView(), camera->getProjection());
+    }
+    else
+    {
+        shader->setMVP(model);
+    }
 
     glDrawArraysInstanced(GL_TRIANGLES, 0, 36, dummy.voxels_per_volume());
 }
